@@ -1,0 +1,9 @@
+Incident ID,Client,Scenario,Industry,Severity,Crisis Level,Response Target,Escalation Path
+INC-20260717225113-F9FF,NovaTech Solutions,Missed SLA/Deliverable,Saas,7/10,CRITICAL,2.0 hours,Tier3 Director -> Tier4 Executive
+INC-20260717225113-F9FF,Meridian Health Group,Data Security Incident,Healthcare,10/10,CATASTROPHIC,0.5 hours,Tier4 Executive -> Tier5 Ceo
+INC-20260717225113-F9FF,Quantum Retail Tech,AI Output Hallucination/Liability,Ecommerce,8/10,CRITICAL,1.5 hours,Tier3 Director -> Tier4 Executive
+INC-20260717225113-F9FF,Pinnacle Financial Advisors,Regulatory/Compliance Violation,Finance,9/10,CATASTROPHIC,0.5 hours,Tier4 Executive -> Tier5 Ceo
+INC-20260717225113-F9FF,Solstice E-Commerce,Scope/Billing Dispute,Ecommerce,8/10,CRITICAL,1.5 hours,Tier3 Director -> Tier4 Executive
+INC-20260717225113-F9FF,Atlas Construction Group,Communication Breakdown,Real Estate,5/10,SERIOUS,6.0 hours,Tier2 Manager -> Tier3 Director
+INC-20260717225113-F9FF,BrightPath Consulting,Quality/Accuracy Failure,Professional Services,6/10,SERIOUS,2.0 hours,Tier2 Manager -> Tier3 Director
+INC-20260717225113-F9FF,Legacy Realty Partners,Personnel/Team Conflict,Real Estate,5/10,SERIOUS,6.0 hours,Tier2 Manager -> Tier3 Director

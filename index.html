@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency Escalation & Crisis Management Toolkit | Turn Escalations Into Trust</title>
+<meta name="description" content="Zero-dependency Python CLI tool for managing client escalations, crisis communications, and relationship repair. E.S.C.A.L.A.T.E framework. 12 scenarios, 15 industries.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; overflow-x: hidden; }
+  .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #0a0a0f 0%, #1a0a0a 25%, #0a0a1a 50%, #1a0a0a 75%, #0a0a0f 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; }
+  @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .bg::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(247, 201, 72, 0.05) 0%, transparent 50%); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  
+  /* Header/Hero */
+  .hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 20px 60px; }
+  .hero-badge { display: inline-block; background: rgba(239, 68, 68, 0.15); color: #ef4444; padding: 6px 16px; border-radius: 30px; font-size: 0.8em; font-weight: 600; margin-bottom: 24px; border: 1px solid rgba(239, 68, 68, 0.3); letter-spacing: 1px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.5em, 6vw, 4.5em); font-weight: 800; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(135deg, #ff6b35, #f7c948, #ff6b35, #ef4444, #ff6b35); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: shimmer 6s ease infinite; }
+  @keyframes shimmer { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .hero p { font-size: clamp(1.1em, 2vw, 1.3em); color: #999; max-width: 700px; margin: 0 auto 30px; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { background: linear-gradient(135deg, #ff6b35, #ef4444); color: #fff; border: none; padding: 16px 40px; border-radius: 50px; font-size: 1.1em; font-weight: 700; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; box-shadow: 0 4px 25px rgba(255, 107, 53, 0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 35px rgba(255, 107, 53, 0.4); }
+  .btn-secondary { background: rgba(255,255,255,0.05); color: #ccc; border: 1px solid rgba(255,255,255,0.15); padding: 16px 40px; border-radius: 50px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 50px; flex-wrap: wrap; justify-content: center; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2.5em; font-weight: 800; background: linear-gradient(135deg, #f7c948, #ff6b35); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 0.85em; color: #666; margin-top: 4px; }
+  
+  /* Sections */
+  .section { padding: 80px 0; }
+  .section-title { text-align: center; font-size: 2.2em; font-weight: 700; margin-bottom: 15px; }
+  .section-subtitle { text-align: center; color: #888; font-size: 1.1em; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .section-title span { background: linear-gradient(135deg, #f7c948, #ff6b35); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  
+  /* Feature Grid */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .feature-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s; }
+  .feature-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
+  .feature-icon { font-size: 2em; margin-bottom: 12px; }
+  .feature-card h3 { font-size: 1.1em; margin-bottom: 8px; color: #fff; }
+  .feature-card p { font-size: 0.9em; color: #888; line-height: 1.5; }
+  
+  /* Scenarios Grid */
+  .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .scenario-badge { background: rgba(247, 201, 72, 0.08); border: 1px solid rgba(247, 201, 72, 0.15); border-radius: 10px; padding: 14px 18px; text-align: center; font-size: 0.9em; color: #ccc; transition: all 0.3s; }
+  .scenario-badge:hover { background: rgba(247, 201, 72, 0.15); border-color: rgba(247, 201, 72, 0.3); }
+  .scenario-badge .emoji { font-size: 1.4em; display: block; margin-bottom: 6px; }
+  
+  /* Pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+  .pricing-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 40px 30px; text-align: center; transition: all 0.3s; position: relative; }
+  .pricing-card:hover { transform: translateY(-5px); border-color: rgba(247, 201, 72, 0.3); }
+  .pricing-card.featured { border: 1px solid rgba(247, 201, 72, 0.4); background: rgba(247, 201, 72, 0.04); }
+  .pricing-card.featured::before { content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f7c948, #ff6b35); color: #000; padding: 4px 20px; border-radius: 30px; font-size: 0.75em; font-weight: 700; letter-spacing: 2px; }
+  .pricing-name { font-size: 1.2em; font-weight: 600; margin-bottom: 8px; }
+  .pricing-price { font-size: 3em; font-weight: 800; margin: 15px 0; background: linear-gradient(135deg, #f7c948, #ff6b35); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .pricing-price span { font-size: 0.35em; font-weight: 400; -webkit-text-fill-color: #666; }
+  .pricing-original { color: #666; text-decoration: line-through; font-size: 0.9em; }
+  .pricing-desc { color: #888; font-size: 0.9em; margin: 15px 0; }
+  .pricing-features { list-style: none; text-align: left; margin: 20px 0; }
+  .pricing-features li { padding: 8px 0; font-size: 0.9em; color: #aaa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .pricing-features li::before { content: '✓ '; color: #4ade80; }
+  .pricing-btn { display: inline-block; margin-top: 10px; padding: 12px 32px; border-radius: 30px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+  .pricing-btn.primary { background: linear-gradient(135deg, #ff6b35, #ef4444); color: #fff; box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3); }
+  .pricing-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4); }
+  .pricing-btn.secondary { background: rgba(255,255,255,0.08); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+  .pricing-btn.secondary:hover { background: rgba(255,255,255,0.12); }
+  
+  /* FAQ */
+  .faq-list { max-width: 700px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 20px 0; }
+  .faq-q { font-weight: 600; color: #fff; font-size: 1.05em; cursor: pointer; }
+  .faq-a { color: #888; margin-top: 8px; line-height: 1.6; font-size: 0.95em; }
+  
+  /* Email Capture */
+  .email-section { background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(247, 201, 72, 0.05)); border: 1px solid rgba(247, 201, 72, 0.15); border-radius: 20px; padding: 50px; text-align: center; margin-top: 40px; }
+  .email-section h3 { font-size: 1.6em; margin-bottom: 10px; }
+  .email-section p { color: #888; margin-bottom: 20px; }
+  .email-form { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .email-form input { flex: 1; min-width: 250px; padding: 14px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; font-size: 1em; outline: none; transition: border-color 0.3s; }
+  .email-form input:focus { border-color: rgba(247, 201, 72, 0.5); }
+  .email-form input::placeholder { color: #555; }
+  .email-form button { padding: 14px 30px; border-radius: 30px; border: none; background: linear-gradient(135deg, #ff6b35, #ef4444); color: #fff; font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+  .email-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3); }
+  
+  /* Footer */
+  .footer { text-align: center; padding: 40px 20px; color: #444; font-size: 0.85em; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+  .footer a { color: #666; text-decoration: none; }
+  .footer a:hover { color: #f7c948; }
+
+  @media (max-width: 600px) {
+    .hero { min-height: auto; padding: 60px 20px 40px; }
+    .hero-stats { gap: 20px; }
+    .section { padding: 50px 0; }
+    .pricing-card { padding: 30px 20px; }
+    .email-section { padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">⚠️ Launching Now — Agency Critical</div>
+  <h1>Turn Client Escalations<br>Into Trust-Building Moments</h1>
+  <p>Every agency faces client escalations. The difference between losing a client and strengthening a relationship is how you respond. The AI Agency Escalation & Crisis Management Toolkit gives you a complete, repeatable system.</p>
+  <div class="hero-cta">
+    <a href="#pricing" class="btn-primary">⚡ Get the Toolkit — $14</a>
+    <a href="#features" class="btn-secondary">Explore Features ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Escalation Scenarios</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Crisis Levels</div></div>
+    <div class="stat"><div class="stat-num">15</div><div class="stat-label">Industries</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Resolution Strategies</div></div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <h2 class="section-title">The <span>E.S.C.A.L.A.T.E.</span> Framework</h2>
+    <p class="section-subtitle">Evaluate, Strategize, Communicate, Act, Lead, Analyze, Track, Evolve — a complete crisis response system for AI agencies.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>12 Escalation Scenarios</h3>
+        <p>Missed SLAs, data breaches, AI hallucinations, compliance violations, scope disputes, reputation threats — every scenario your agency faces.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>5-Level Severity Engine</h3>
+        <p>From Minor to Catastrophic — dynamic scoring based on duration, financial impact, public exposure, client tenure, and relationship health.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Dynamic Escalation Paths</h3>
+        <p>Tier 1 → Tier 5 (CEO). The tool automatically routes to the right level based on severity score, with response time targets per industry.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Communication Templates</h3>
+        <p>Initial acknowledgment, status updates, executive briefings, and client apology letters — pre-written and severity-appropriate.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>3-Phase Repair Roadmap</h3>
+        <p>Days 0-7 (Immediate), Days 7-30 (Recovery), Days 30-90 (Restoration) — with actionable checkboxes for every milestone.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI-Generated Strategies</h3>
+        <p>10 proven resolution approaches — apology, compensation, expedited fix, executive sponsor, process overhaul, and more, selected by context.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏭</div>
+        <h3>15 Industries × 15 Services</h3>
+        <p>SaaS, healthcare, finance, e-commerce, legal, real estate and more — with industry-specific benchmarks for response times.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Prevention Checklist</h3>
+        <p>8 actionable items per incident to prevent recurrence. Lessons learned prompts for post-mortem improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scenarios -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <h2 class="section-title">All <span>12 Scenarios</span> Covered</h2>
+    <p class="section-subtitle">From minor SLA misses to catastrophic data breaches — every escalation type has a tailored response framework.</p>
+    <div class="scenario-grid">
+      <div class="scenario-badge"><span class="emoji">⏰</span>Missed SLA</div>
+      <div class="scenario-badge"><span class="emoji">🔒</span>Data Breach</div>
+      <div class="scenario-badge"><span class="emoji">❌</span>Quality Failure</div>
+      <div class="scenario-badge"><span class="emoji">💬</span>Comms Breakdown</div>
+      <div class="scenario-badge"><span class="emoji">💰</span>Scope Dispute</div>
+      <div class="scenario-badge"><span class="emoji">👥</span>Personnel Conflict</div>
+      <div class="scenario-badge"><span class="emoji">🤖</span>AI Hallucination</div>
+      <div class="scenario-badge"><span class="emoji">⚖️</span>Compliance Violation</div>
+      <div class="scenario-badge"><span class="emoji">🔌</span>Vendor Failure</div>
+      <div class="scenario-badge"><span class="emoji">📢</span>Reputation Threat</div>
+      <div class="scenario-badge"><span class="emoji">📉</span>Budget Overrun</div>
+      <div class="scenario-badge"><span class="emoji">🔄</span>Leadership Change</div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+  <div class="container">
+    <h2 class="section-title">Simple <span>Pricing</span></h2>
+    <p class="section-subtitle">One tool. Zero dependencies. Instant value for your agency.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Standalone</div>
+        <div class="pricing-price">$14 <span>/license</span></div>
+        <div class="pricing-desc">Single-user license for individual agency operators</div>
+        <ul class="pricing-features">
+          <li>Python CLI tool + 8 sample reports</li>
+          <li>12 escalation scenarios</li>
+          <li>5 crisis levels with dynamic paths</li>
+          <li>Communication templates included</li>
+          <li>3-phase repair roadmap</li>
+          <li>15 industries × 15 service lines</li>
+          <li>Markdown + HTML output</li>
+          <li>Zero dependencies</li>
+        </ul>
+        <a href="#" class="pricing-btn primary">Get Started — $14</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-name">AI Revenue Toolkit Bundle</div>
+        <div class="pricing-price">$37 <span>/license</span></div>
+        <div class="pricing-original">$58 if bought separately</div>
+        <div class="pricing-desc">Everything in Standalone + 20+ other agency ops tools (36% off)</div>
+        <ul class="pricing-features">
+          <li>Everything in Standalone License</li>
+          <li>20+ agency operations tools (proposals, SOPs, SLAs, capacity planning, reporting, NPS, acquisition, onboarding, and more)</li>
+          <li>All future tools included free</li>
+          <li>Unified dashboard and toolkit</li>
+          <li>One download — everything works</li>
+        </ul>
+        <a href="#" class="pricing-btn primary">🔥 Best Value — $37</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Agency License</div>
+        <div class="pricing-price">$97 <span>/agency</span></div>
+        <div class="pricing-desc">Unlimited users across your entire agency</div>
+        <ul class="pricing-features">
+          <li>Everything in the Toolkit Bundle</li>
+          <li>Unlimited users</li>
+          <li>White-label output (remove branding)</li>
+          <li>Priority updates and support</li>
+          <li>Custom scenario configuration</li>
+          <li>Team training materials</li>
+        </ul>
+        <a href="#" class="pricing-btn secondary">Contact for Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Frequently <span>Asked</span></h2>
+    <p class="section-subtitle">Everything you need to know about the Escalation & Crisis Management Toolkit.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">What is the E.S.C.A.L.A.T.E. framework?</div>
+        <div class="faq-a">A structured 8-stage approach to incident management: <strong>E</strong>valuate the situation, <strong>S</strong>trategize your response, <strong>C</strong>ommunicate clearly, <strong>A</strong>ct decisively, <strong>L</strong>ead with confidence, <strong>A</strong>nalyze root causes, <strong>T</strong>rack progress, and <strong>E</strong>volve your processes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What scenarios does it cover?</div>
+        <div class="faq-a">All 12 common agency escalation types: missed SLAs, data breaches, quality failures, communication breakdowns, scope/billing disputes, personnel conflicts, AI hallucinations, compliance violations, vendor failures, reputation threats, budget/ROI disappointments, and client leadership changes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does it require any setup or dependencies?</div>
+        <div class="faq-a">Zero. Pure Python 3 standard library — no pip install, no requirements.txt, no setup. Download and run. Works on macOS, Linux, and Windows (Python 3.7+).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does the severity assessment work?</div>
+        <div class="faq-a">The engine scores 1-10 based on: duration of issue (days), financial impact ($), client tenure (months), public exposure (yes/no), and relationship health (1-10). Industry benchmarks fine-tune the response time targets.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What output formats are supported?</div>
+        <div class="faq-a">Three formats: Markdown (for documentation), HTML (styled professional report with severity meters, timelines, and checkboxes), and CSV (for tracking across multiple incidents).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's included in the AI Revenue Toolkit Bundle?</div>
+        <div class="faq-a">This tool plus 20+ other zero-dependency Python CLI tools: proposal generator, SOP generator, SLA manager, capacity planner, NPS analyzer, client health check-in, post-mortem generator, ROI reporter, acquisition playbook, onboarding planner, and many more. All tools at $37 (36% off $58 standalone).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Email Capture -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="email-section">
+      <h3>📬 Get the Free Escalation Response Cheat Sheet</h3>
+      <p>One-page PDF with 5-stage crisis response workflow. Plus early access to new scenarios and updates.</p>
+      <form class="email-form" action="#" method="post">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Send Me the Cheat Sheet →</button>
+      </form>
+      <p style="font-size:0.8em; color:#555; margin-top:12px;">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p><a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — 20+ Zero-Dependency Agency Operations Tools</p>
+    <p style="margin-top:8px;">Built with ❤️ for AI automation agencies worldwide</p>
+  </div>
+</footer>
+</body>
+</html>
